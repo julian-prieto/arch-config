@@ -1,0 +1,15 @@
+@define-color bg #00172e;
+@define-color foreground #f6dcac;
+@define-color background alpha(@bg, 0.8);
+@define-color border #134e5a;
+@define-color accent #e97b3c;
+@define-color accent-bright #faa968;
+@define-color alert-red #f85525;
+@define-color alert-green #028391;
+
+* {
+  background-color: @background;
+  color: @foreground;
+  font-family: 'JetBrainsMono Nerd Font';
+  font-size: 14px;
+}

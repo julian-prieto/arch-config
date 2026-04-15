@@ -5,13 +5,24 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG_DIR="$SCRIPT_DIR/config"
 SOURCE_DIR="$HOME/.config"
 
+DOTFILES_LIST=(
+    ".gitconfig"
+    ".zshrc"
+)
+
 SYNC_LIST=(
-    "hypr"
-    "waybar"
-    "dunst"
-    "wofi"
-    "wlogout"
+    "btop"
     "ghostty"
+    "gtk3.0"
+    "gtk4.0"
+    "hypr"
+    "mako"
+    "swayosd"
+    "theme"
+    "walker"
+    "waybar"
+    "xsettingsd"
+    "yay"
 )
 
 echo "=== Syncing configs to repo ==="
@@ -27,6 +38,18 @@ for item in "${SYNC_LIST[@]}"; do
         echo "Syncing $item..."
         rm -rf "$dst"
         cp -r "$src" "$dst"
+    else
+        echo "Warning: $src does not exist, skipping..."
+    fi
+done
+
+for item in "${DOTFILES_LIST[@]}"; do
+    src="$HOME/$item"
+    dst="$CONFIG_DIR/$item"
+
+    if [ -e "$src" ]; then
+        echo "Syncing $item..."
+        cp "$src" "$dst"
     else
         echo "Warning: $src does not exist, skipping..."
     fi

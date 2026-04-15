@@ -10,16 +10,17 @@ arch-config/
 ├── AGENTS.md             # Rules and context for the agent
 ├── init.sh               # Master setup script
 ├── scripts/
-│   └── install-packages.sh  # Package installation
+│   ├── install-packages.sh  # Package installation
+│   └── setup-shell.sh       # zsh/oh-my-zsh/starship setup
 ├── sync-to-repo.sh          # Tool to sync configs to repo
 ├── config/               # Application configurations
 │   ├── hypr/             # Hyprland (Wayland compositor)
 │   ├── waybar/           # Status bar
 │   ├── dunst/            # Notification daemon
-│   ├── wofi/             # Application launcher
+│   ├── walker/           # Application launcher
 │   ├── wlogout/          # Lock screen
 │   └── ghostty/          # Terminal emulator
-├── dotfiles/             # Dotfiles for symlinking
+├── dotfiles/             # Home-directory dotfiles synced from the system
 └── system/               # System configurations (pacman.conf, etc.)
 ```
 
@@ -33,10 +34,10 @@ arch-config/
   - New scripts created
   - Changes to any existing scripts
   - Any change that affects the reproducibility of the system
+- Exception: do not update `AGENTS.md` when only adding or removing packages in `scripts/install-packages.sh`
 
 ### 2. Documentation Required
 - **All system changes must be documented here** - This includes:
-  - Packages installed or removed (include reason)
   - Configuration files modified
   - Environment variables changes
   - Services/systemd changes
@@ -52,6 +53,8 @@ arch-config/
 ### 4. Configuration Sync
 - Use `./sync-to-repo.sh` to sync configs from `~/.config/` to `config/`
 - The sync list in `sync-to-repo.sh` defines what gets synced
+- Home-directory dotfiles such as `.zshrc` are synced into `dotfiles/`
+- `config/walker/config.toml` controls launcher behavior such as hidden quick-activation buttons and action hints
 - Run this tool manually after making config changes
 
 ### 5. Security
@@ -64,7 +67,7 @@ arch-config/
 ## Scripts
 
 ### init.sh
-Master setup script that runs all installation steps. Requires sudo (prompts once).
+Master setup script that runs all installation steps, including shell setup.
 
 ```bash
 ./init.sh
@@ -73,8 +76,11 @@ Master setup script that runs all installation steps. Requires sudo (prompts onc
 ### scripts/install-packages.sh
 Installs all required packages using `yay`. Idempotent - safe to run multiple times.
 
+### scripts/setup-shell.sh
+Configures the default shell as `zsh`.
+
 ### sync-to-repo.sh
-Tool to sync current configs from `~/.config/` to the repo. Run this after making config changes on the system.
+Tool to sync current configs from `~/.config/` and selected home-directory dotfiles to the repo. Run this after making config changes on the system.
 
 ---
 
@@ -82,6 +88,12 @@ Tool to sync current configs from `~/.config/` to the repo. Run this after makin
 
 ### When installing a new package:
 1. Add package to `scripts/install-packages.sh` in the PACKAGES array
+
+### When changing shell setup:
+1. Update `scripts/setup-shell.sh`
+2. Sync shell dotfiles from `$HOME` into `dotfiles/` manually when needed
+3. Sync application config from `~/.config/` into `config/` manually when needed
+4. Update AGENTS.md
 
 ### When syncing configs:
 1. Make config changes on the system

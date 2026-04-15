@@ -1,0 +1,11 @@
+width=900
+height=620
+location=center
+show=drun
+prompt=Run
+allow_images=true
+hide_scroll=true
+matching=contains
+insensitive=true
+gtk_dark=true
+normal_window=true

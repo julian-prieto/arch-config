@@ -1,0 +1,7 @@
+[core]
+	pager = 
+[init]
+	defaultBranch = main
+[user]
+	name = Julián Prieto
+	email = herbie.juls@gmail.com

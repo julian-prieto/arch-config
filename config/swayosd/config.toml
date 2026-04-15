@@ -1,0 +1,3 @@
+[server]
+style = "/home/juli/.config/swayosd/style.css"
+show_percentage = true

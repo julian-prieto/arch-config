@@ -1,0 +1,23 @@
+anchor=top-right
+default-timeout=5000
+width=420
+outer-margin=20
+padding=10,15
+border-size=2
+border-radius=0
+max-icon-size=32
+font=JetBrainsMono Nerd Font 14
+background-color=#00172eff
+text-color=#f6dcacff
+border-color=#134e5aff
+progress-color=over #e97b3cff
+
+[mode=do-not-disturb]
+invisible=true
+
+[mode=do-not-disturb app-name=notify-send]
+invisible=false
+
+[urgency=critical]
+default-timeout=0
+layer=overlay

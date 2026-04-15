@@ -10,4 +10,8 @@ echo "Installing packages..."
 bash "$SCRIPT_DIR/scripts/install-packages.sh"
 
 echo ""
+echo "Configuring shell..."
+bash "$SCRIPT_DIR/scripts/setup-shell.sh"
+
+echo ""
 echo "=== Setup complete ==="

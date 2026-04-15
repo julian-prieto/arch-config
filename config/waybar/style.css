@@ -1,15 +1,9 @@
-@define-color bg #00172e;
-@define-color foreground #f6dcac;
-@define-color background alpha(@bg, 0.8);
-* {
-  background-color: @background;
-  color: @foreground;
+@import url("theme.css");
 
+* {
   border: none;
   border-radius: 0;
   min-height: 0;
-  font-family: 'JetBrainsMono Nerd Font';
-  font-size: 14px;
 }
 
 .modules-left {
@@ -32,11 +26,11 @@
 }
 
 #custom-stats.alertcpu {
-  color: #ff0000;
+  color: @alert-red;
 }
 
 #custom-stats.alertgpu {
-  color: #00ff00;
+  color: @alert-green;
 }
 
 #cpu,
